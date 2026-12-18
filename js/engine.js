@@ -1,16 +1,23 @@
-/*  engine.js — rule-based scam checker. No AI, no network, no API keys.
+/*  engine.js — scam checker: rules + a small on-device classifier. No network, no API keys.
  *  Works in the browser (after rules.js) and in Node (for the tests).
  *
  *    const result = ScamSaathi.analyze("aapka SIM block ho jayega ...");
  *    result.verdict   // "scam" | "suspicious" | "low_risk" | "empty"
  *
  *  Pipeline: normalise -> tokenise -> blank out "safe" phrases -> match scam phrases
- *            (fuzzy) -> add link/APK/urgency signals -> total score -> verdict.
+ *            (fuzzy) -> add link/APK/urgency signals -> add classifier points -> total score -> verdict.
+ *  analyze(text, { rulesOnly: true }) skips the classifier (used for comparisons in ml/evaluate.js).
  */
 (function (root) {
   "use strict";
 
   var RULES = (typeof module !== "undefined" && module.exports) ? require("./rules.js") : root.SCAM_RULES;
+  // Optional on-device classifier (js/ml-model.js + js/ml-weights.js). If it is missing, the engine is rules-only.
+  var ML = null;
+  try { ML = (typeof module !== "undefined" && module.exports) ? require("./ml-model.js") : (root.ScamML || null); } catch (e) { ML = null; }
+  // How the model's probability turns into points on the same scale as the rules:
+  // below ML_FLOOR it adds nothing; at ML_FULL it adds a full "strong" hit (5 points = scam on its own).
+  var ML_FLOOR = 0.6, ML_FULL = 0.9;   // chosen with ml/tune-fusion.js on out-of-fold data, not on the test sets
   var MAX_GAP = 5;       // words allowed between the words of a phrase (scam phrases)
   var SAFE_GAP = 1;      // safe phrases must be (almost) adjacent
   var LEVELS = ["strong", "medium", "weak"];
@@ -255,7 +262,7 @@
     return list.some(function (p) { return findPhrase(tokens, phraseTokens(p), true, MAX_GAP); });
   }
 
-  function analyze(text) {
+  function analyze(text, opts) {
     var raw = String(text == null ? "" : text);
     if (!raw.trim()) {
       return {
@@ -388,12 +395,35 @@
     });
     signals.forEach(function (s) { total += s.points; });
 
+    // (b.2) on-device classifier: catches scam wording the phrase lists do not contain
+    var ml = null;
+    if (ML && ML.loaded() && !(opts && opts.rulesOnly)) {
+      var pr = ML.predict(raw);
+      if (pr && pr.known > 0) {
+        var pts = Math.max(0, Math.min(1, (pr.probability - ML_FLOOR) / (ML_FULL - ML_FLOOR))) * W.strong;
+        // a curated safe phrase was found (official advisory / transaction wording): trust the model half as much
+        if (tokens.indexOf("_") !== -1) pts = pts / 2;
+        ml = { probability: Math.round(pr.probability * 1000) / 1000, points: Math.round(pts * 10) / 10, topWords: pr.topWords };
+        total += pts;
+      }
+    }
+
     var verdict = total >= T.scam ? "scam" : (total >= T.suspicious ? "suspicious" : "low_risk");
     var V = RULES.verdicts[verdict];
     var info = verdict === "low_risk" ? null : (topId ? RULES.categories[topId] : RULES.genericRisk);
 
     // (d) warning signs with concrete evidence
     var warningSigns = extractWarningSigns(raw, tokens, cats, signals, G, W, verdict);
+    if (ml && ml.points >= 1.5 && verdict !== "low_risk") {
+      var pct = Math.round(ml.probability * 100);
+      warningSigns.push({
+        id: "ml_pattern",
+        labelEn: "Wording closely matches known scam messages (on-device model: " + pct + "% scam-like)",
+        labelHi: "संदेश की भाषा जाने-पहचाने ठगी वाले मैसेज जैसी है (ऑन-डिवाइस मॉडल: " + pct + "% ठगी जैसा)",
+        labelBn: "বার্তার ভাষা পরিচিত প্রতারণার মেসেজের মতো (অন-ডিভাইস মডেল: " + pct + "% প্রতারণার মতো)",
+        evidence: ml.topWords.length ? ml.topWords.slice(0, 4).map(function (w) { return "“" + w + "”"; }).join(", ") : "Overall wording pattern"
+      });
+    }
     var hasEvidence = warningSigns.length > 0;
 
     var result = {
@@ -442,7 +472,8 @@
       spokenHi: "",
       spokenEn: "",
       spokenBn: "",
-      debug: { categories: cats, signals: signals }
+      ml: ml,
+      debug: { categories: cats, signals: signals, ml: ml }
     };
 
     result.nextSteps = {
@@ -479,6 +510,11 @@
           result.reasonsBn.push(RULES.categories[id].reasonBn || RULES.categories[id].reasonEn);
         }
       });
+      if (ml && ml.points >= 1.5) {
+        result.reasonsHi.push("संदेश की भाषा ठगी वाले मैसेज जैसी है");
+        result.reasonsEn.push("Wording resembles known scam messages");
+        result.reasonsBn.push("বার্তার ভাষা প্রতারণার মেসেজের মতো");
+      }
       signals.forEach(function (s) {
         result.reasonsHi.push(G.labelsHi[s.id]);
         result.reasonsEn.push(G.labelsEn[s.id]);

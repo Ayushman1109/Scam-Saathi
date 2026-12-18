@@ -127,6 +127,13 @@ To bridge the classic *Lexical vs. Semantic gap* without introducing heavy neura
 * **Intent-Slot Pairing:** Evaluates the co-occurrence of **Slot A (Value Transfer / Payment Action)** (`give/send/pay money`, `send on QR`, `pay on UPI`, `QR par bhejo`, `টাকা দিন/পাঠান`) with **Slot B (Unrealistic Gain / Multiplier)** (`2x`, `3x`, `10x`, `guaranteed return`, `make you rich`, `তিনগুণ`, `दोगुना`).
 * When detected, this activates the `ponzi_investment` category with strong points ($W_{\text{strong}} = 5.0$) and surfaces the exact conversational phrase as cited evidence in the warning signs breakdown.
 
+### 3.6 On-Device Classifier (Layer 2)
+Phrase rules cannot cover every wording. A logistic-regression classifier over character 3–5-grams and word 1–2-grams (`js/ml-model.js`, weights in `js/ml-weights.js`) scores the raw message:
+* Probability below 0.6 adds nothing; 0.6 to 0.9 adds 0 to 5 points linearly; 0.9 and above adds a full strong hit (5.0).
+* If a curated safe phrase fired during masking, the model's points are halved.
+* When it contributes 1.5 points or more, an extra warning sign quotes the words that raised the score.
+* Training data, grouped cross-validation, fusion tuning and limits are documented in [ml/README.md](ml/README.md).
+
 ---
 
 ## 4. Scoring Heuristics & Mathematical Formulation

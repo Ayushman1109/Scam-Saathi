@@ -1,9 +1,11 @@
 // Service Worker for offline PWA support with Network-First strategy
-const CACHE_NAME = "scam-saathi-v2";
+const CACHE_NAME = "scam-saathi-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./js/rules.js",
+  "./js/ml-weights.js",
+  "./js/ml-model.js",
   "./js/engine.js",
   "./manifest.json",
   "./icon.svg"

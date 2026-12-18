@@ -14,3 +14,11 @@ private/
 *.mp3
 *.wav
 *.m4a
+
+# ML build artefacts (regenerate with node ml/featurize.js / python3 ml/train.py)
+ml/build/
+__pycache__/
+
+# Training datasets stay local (only the trained weights in js/ml-weights.js are published)
+ml/data/external/*
+!ml/data/external/README.md

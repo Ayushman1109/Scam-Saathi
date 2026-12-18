@@ -35,6 +35,14 @@ Scam Saathi bridges this gap. It evaluates suspicious SMS messages, WhatsApp for
 
 ---
 
+---
+
+## On-Device Classifier (Round 2)
+
+Alongside the rules, Scam Saathi runs a small logistic-regression model on character and word n-grams (`js/ml-model.js`, about 136 KB gzipped). It scores scam wording the phrase lists don't contain and adds points on the same scale as the rules. When it contributes, the result card shows the words that drove the score. It runs fully on-device and offline. On held-out templates, rules + model flag 96.7% of scams versus 80.8% for rules alone. It is trained on about 31,000 messages: generated Indian-context messages, public SMS spam, three public scam datasets (including Hinglish scam calls), and Hindi/Bengali/Hinglish translations. Only the trained weights are published, not the datasets. Training, evaluation and honest caveats are in [ml/README.md](ml/README.md).
+
+---
+
 ## System Demonstration
 
 ```
