@@ -391,6 +391,20 @@ SCAM = {
         "hi": {"pre": ["तुम्हारा वीडियो हमारे पास है।"], "ask": ["{amt} भेजो वरना सबको भेज देंगे।"]},
         "bn": {"pre": ["তোমার ভিডিও আমাদের কাছে আছে।"], "ask": ["{amt} পাঠাও নইলে সবাইকে পাঠিয়ে দেব।"]},
     },
+    "adult_bait": {
+        "en": {"pre": ["Hot girls available for video call.", "Selling my private pics and videos.", "Escort service available in {city}, 24x7.",
+                       "Want to see me without clothes? Private video call available.", "Adult video call service with real girls.",
+                       "Lonely tonight? Sexy girls waiting to chat with you."],
+               "ask": ["Pay {small} on UPI first.", "Only {small} for 15 minutes, payment in advance.", "DM me, GPay only.",
+                       "Book now, {fee} advance.", "Send {small} and get the drive link.", "Send the payment screenshot to {phone}."]},
+        "hl": {"pre": ["Nangi video call available hai.", "Sexy ladkiyan aapse baat karne ko taiyaar hain.", "Call girl service {city} mein.",
+                       "Mere private photos chahiye?"],
+               "ask": ["Pehle {small} bhejo.", "15 min ka {small}, advance payment.", "WhatsApp karo {phone}.", "GPay pe {small} bhejo."]},
+        "hi": {"pre": ["न्यूड वीडियो कॉल सर्विस उपलब्ध है।", "कॉल गर्ल सर्विस {city} में।", "सेक्सी लड़कियों से वीडियो कॉल पर बात करें।"],
+               "ask": ["पहले {small} भेजें।", "एडवांस {fee} भेजें।", "व्हाट्सएप करें {phone}।"]},
+        "bn": {"pre": ["নগ্ন ভিডিও কল সার্ভিস আছে।", "কলগার্ল সার্ভিস {city}-তে।", "সেক্সি মেয়েদের সাথে ভিডিও কলে কথা বলুন।"],
+               "ask": ["আগে {small} পাঠান।", "অগ্রিম {fee} পাঠান।", "হোয়াটসঅ্যাপ করুন {phone}।"]},
+    },
 }
 
 PRESSURE = {
@@ -513,6 +527,16 @@ GENUINE = {
                "Paise mil gaye, thanks bhai.", "Kirana wale ka udhaar {amt} chuka diya maine."],
         "hi": ["दूध वाले को {amt} देने हैं।", "किराया {amt} है, 5 तारीख तक दे देना।", "पैसे मिल गए, धन्यवाद।"],
         "bn": ["পুজোর চাঁদা {amt}, সময় পেলে দিয়ে দিও।", "ভাড়া {amt}, পাঁচ তারিখের মধ্যে দিও।", "টাকা পেয়ে গেছি, ধন্যবাদ।"],
+    },
+    "lookalike": {
+        "en": ["Studio portrait session is {amt} for one hour, includes edited photos.", "Matte nude nail polish combo at {small}, shop on the app.",
+               "Can we video call tonight? Papa wants to talk.", "Please send the photos from the trip.",
+               "Your video consultation with Dr. {name} is at {time}, fee paid.", "Hot deals this weekend on electronics at {brand}.",
+               "Selling my old cycle for {amt}, message me if interested.", "Private tuition for class 10, {amt} per month, call me."],
+        "hl": ["Kal raat video call karna, mummy baat karegi.", "Purani bike bechni hai, {amt}, interested ho to batao.", "Shaadi ki photos bhej do yaar.",
+               "Photographer ne pre-wedding shoot ka {amt} bataya hai."],
+        "hi": ["रात को वीडियो कॉल करना, दादी बात करेंगी।", "पुरानी साइकिल बेचनी है, {amt}।", "फोटोग्राफर ने शादी की फोटो का {amt} बताया है।"],
+        "bn": ["রাতে ভিডিও কল করিস, মা কথা বলবে।", "পুরনো সাইকেল বিক্রি আছে, {amt}।", "বিয়ের ছবিগুলো পাঠিয়ে দিস।"],
     },
     "work_school": {
         "en": ["Dear parent, school will remain closed on Monday. Classes resume on Tuesday.", "Please submit your assignment by Friday.",

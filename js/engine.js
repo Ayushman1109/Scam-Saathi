@@ -176,7 +176,7 @@
     }
 
     // Clue 2: Requests an OTP, PIN, password, or payment
-    var credCats = ["otp_request", "info_request", "upi_refund", "ponzi_investment"];
+    var credCats = ["otp_request", "info_request", "upi_refund", "ponzi_investment", "adult_bait"];
     var hasCredCat = credCats.some(function (c) { return cats[c] && cats[c].score >= W.medium; });
     var credMatch = raw.match(/\b(?:otp|upi\s*pin|atm\s*pin|cvv|password|ओटीपी|पिन|পাসওয়ার্ড|ওটিপি)\b/i);
     if (hasCredCat || credMatch) {
@@ -375,6 +375,26 @@
       } else {
         cats.lottery.hits.push({ phrase: rSnippet, level: "strong", points: W.strong });
         cats.lottery.score = Math.max(cats.lottery.score, W.strong);
+      }
+    }
+
+    // (a.4) Adult-content / "video call service" bait: an adult term (matched exactly, never fuzzily,
+    // so "nude lipstick" is safe) together with money/payment wording -> strong; with contact wording -> medium.
+    var ADULT_RE = /\b(?:nudes|nude\s+(?:pics?|photos?|videos?|video\s+call|call|content)|(?:see|watch|show)\s+(?:me\s+)?naked|naked\s+(?:pics?|photos?|videos?|video\s+call|girls?)|nangi|nanga|call\s*girls?|escorts?|sexy\s+(?:girls?|ladki|ladkiyan|bhabhi|aunty|video|chat|call)|sex\s+(?:chat|video|call|service)|hot\s+(?:girls?|ladki|ladkiyan|bhabhi|aunty)|adult\s+(?:video|content|chat|service|call)|my\s+private\s+(?:pics?|photos?|videos?)|onlyfans|porn)\b/i;
+    var ADULT_UNICODE = /(?:^|[^\p{L}\p{N}])(?:न्यूड|नंगी|नंगा|कॉल\s*गर्ल|सेक्सी|एस्कॉर्ट|নগ্ন|ন্যুড|কল\s*গার্ল|কলগার্ল|সেক্সি|এসকর্ট)/u;
+    var PAY_RE = /\d+\s*(?:rs\.?|inr|rupees?|rupaye?|rupay|\/-)(?![a-z])|(?:₹|rs\.?\s*|inr\s*)\d+|\b(?:pay|paid|payment|paytm|gpay|phonepe|upi|advance|price|rate|charges?|fees?|bhejo|bhejiye|buy|sell|selling|for\s+sale|per\s+(?:min|minute|hour|night)|full\s+night|book\s+now)\b/i;
+    var PAY_UNICODE = /(?:रुपये|रुपए|पेमेंट|एडवांस|भेजो|भेजें|भुगतान|টাকা|অগ্রিম|পেমেন্ট|পাঠাও|পাঠান)/u;
+    var CONTACT_RE = /\b(?:dm|inbox|whatsapp|telegram|msg|message\s+me|call\s+me|contact|text\s+me)\b/i;
+    var adultMatch = raw.match(ADULT_RE) || raw.match(ADULT_UNICODE);
+    if (adultMatch) {
+      var payMatch = raw.match(PAY_RE) || raw.match(PAY_UNICODE);
+      var level = payMatch ? "strong" : (CONTACT_RE.test(raw) || linkSignals(raw) ? "medium" : null);
+      var phraseHit = cats.adult_bait && cats.adult_bait.score >= W[level || "strong"];
+      if (level && !phraseHit) {                                   // a listed phrase already says it
+        var aSnippet = adultMatch[0].trim() + (payMatch ? " ... " + payMatch[0].trim() : "");
+        if (!cats.adult_bait) cats.adult_bait = { score: 0, hits: [] };
+        cats.adult_bait.hits.push({ phrase: aSnippet, level: level, points: W[level] });
+        cats.adult_bait.score = Math.max(cats.adult_bait.score, W[level]);
       }
     }
 

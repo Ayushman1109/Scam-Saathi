@@ -432,6 +432,48 @@
         ]
       },
 
+      adult_bait: {
+        nameHi: "अश्लील कंटेंट / 'वीडियो कॉल सर्विस' का झांसा",
+        nameEn: "Adult Content / 'Video Call Service' Bait",
+        nameBn: "অশ্লীল কনটেন্ট / 'ভিডিও কল সার্ভিস'-এর ফাঁদ",
+        reasonHi: "इसमें पैसे लेकर अश्लील फोटो, वीडियो कॉल या 'सर्विस' देने का लालच है",
+        reasonEn: "This message offers nude photos, adult video calls or an 'escort service' for money",
+        reasonBn: "এতে টাকার বিনিময়ে নগ্ন ছবি, ভিডিও কল বা 'সার্ভিস' দেওয়ার প্রলোভন আছে",
+        explainHi: "पैसे लेकर अश्लील फोटो, 'वीडियो कॉल सर्विस' या 'कॉल गर्ल' देने वाले मैसेज एक आम जाल हैं: एडवांस लेकर नंबर ब्लॉक कर दिया जाता है, या वीडियो कॉल रिकॉर्ड करके ब्लैकमेल (सेक्सटॉर्शन) किया जाता है।",
+        explainEn: "Messages selling nude photos, 'video call services' or 'call girls' for an advance payment are a common trap: the money is taken and you are blocked, or the video call is recorded and used to blackmail you (sextortion).",
+        explainBn: "টাকার বিনিময়ে নগ্ন ছবি, 'ভিডিও কল সার্ভিস' বা 'কলগার্ল' দেওয়ার মেসেজ একটি সাধারণ ফাঁদ: অগ্রিম নিয়ে নম্বর ব্লক করে দেওয়া হয়, অথবা ভিডিও কল রেকর্ড করে ব্ল্যাকমেল (সেক্সটরশন) করা হয়।",
+        stepsHi: [
+          "कोई एडवांस पैसा न भेजें और किसी वीडियो कॉल से न जुड़ें।",
+          "अपनी कोई फोटो या वीडियो न भेजें। नंबर को ब्लॉक और रिपोर्ट करें।"
+        ],
+        stepsEn: [
+          "Do not send any advance payment and do not join any video call.",
+          "Do not send any photos or videos of yourself. Block and report the number."
+        ],
+        stepsBn: [
+          "কোনো অগ্রিম টাকা পাঠাবেন না এবং কোনো ভিডিও কলে যোগ দেবেন না।",
+          "নিজের কোনো ছবি বা ভিডিও পাঠাবেন না। নম্বরটি ব্লক ও রিপোর্ট করুন।"
+        ],
+        avoidEn: "Do NOT pay any advance, join a video call, or send photos of yourself.",
+        avoidHi: "अभी क्या न करें: कोई एडवांस न भेजें, वीडियो कॉल से न जुड़ें, और अपनी फोटो न भेजें।",
+        avoidBn: "এখন কী করবেন না: কোনো অগ্রিম দেবেন না, ভিডিও কলে যোগ দেবেন না, নিজের ছবি পাঠাবেন না।",
+        verifyEn: "What to verify independently: No genuine service asks strangers for advance UPI payment over SMS or WhatsApp. If someone threatens to leak a video of you, do not pay: paying usually leads to more demands.",
+        verifyHi: "खुद कहाँ जाँचें: कोई असली सेवा अनजान लोगों से SMS या व्हाट्सएप पर एडवांस UPI पेमेंट नहीं मांगती। अगर कोई आपका वीडियो लीक करने की धमकी दे, तो पैसे न दें: पैसे देने पर मांग और बढ़ती है।",
+        verifyBn: "নিজে কোথায় যাচাই করবেন: কোনো আসল পরিষেবা অচেনা লোকের কাছে SMS বা হোয়াটসঅ্যাপে অগ্রিম UPI পেমেন্ট চায় না। কেউ আপনার ভিডিও ফাঁস করার হুমকি দিলে টাকা দেবেন না: টাকা দিলে দাবি আরও বাড়ে।",
+        reportEn: "Where to report or seek help: Report at cybercrime.gov.in or call 1930, and report the number on Chakshu (sancharsaathi.gov.in).",
+        reportHi: "कहाँ रिपोर्ट करें या मदद लें: cybercrime.gov.in पर शिकायत करें या 1930 पर कॉल करें, और नंबर की रिपोर्ट संचार साथी 'चक्षु' पर करें।",
+        reportBn: "কোথায় রিপোর্ট করবেন বা সাহায্য নেবেন: cybercrime.gov.in-এ অভিযোগ করুন বা ১৯৩০ নম্বরে ফোন করুন, এবং নম্বরটি সঞ্চার সাথী 'চক্ষু'-তে রিপোর্ট করুন।",
+        // Single words such as "nudes" are NOT listed here (fuzzy matching would also hit "nude lipstick");
+        // engine.js checks them exactly, together with money or contact wording.
+        strong: [
+          "call girl service", "escort service", "nude video call", "nangi video call", "sexy video call", "sex video call",
+          "adult video call", "buy my nudes", "selling my nudes", "nude pics for sale",
+          "कॉल गर्ल सर्विस", "न्यूड वीडियो कॉल", "नंगी वीडियो कॉल", "सेक्सी वीडियो कॉल",
+          "কলগার্ল সার্ভিস", "নগ্ন ভিডিও কল", "সেক্সি ভিডিও কল"
+        ],
+        medium: [],
+        weak: []
+      },
       lottery: {
         nameHi: "लॉटरी / इनाम का झांसा",
         nameEn: "Lottery / Prize / Lucky Draw Scam",

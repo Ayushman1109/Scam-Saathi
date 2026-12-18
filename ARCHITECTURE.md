@@ -134,6 +134,12 @@ Phrase rules cannot cover every wording. A logistic-regression classifier over c
 * When it contributes 1.5 points or more, an extra warning sign quotes the words that raised the score.
 * Training data, grouped cross-validation, fusion tuning and limits are documented in [ml/README.md](ml/README.md).
 
+### 3.7 Adult-Content / "Video Call Service" Bait
+Messages selling nude photos, "video call services" or "call girls" for an advance payment either take the money and block the victim, or record the call for sextortion. Category `adult_bait` in [rules.js](js/rules.js) holds the trilingual advice and multi-word phrases. Single adult terms ("nudes", "call girl", "नंगी", "নগ্ন") are matched **exactly** in [engine.js](js/engine.js), never fuzzily, so "nude lipstick" stays safe:
+* adult term + money/payment wording (`500rs`, `UPI`, `advance`, `bhejo`, `টাকা`) → strong (5.0)
+* adult term + contact wording (`DM`, `WhatsApp`, a link) → medium (3.0)
+* adult term alone → no points
+
 ---
 
 ## 4. Scoring Heuristics & Mathematical Formulation
