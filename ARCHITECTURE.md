@@ -29,45 +29,57 @@ The architecture is built upon three foundational tenets:
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion Layer
-        A1[Suspicious SMS / WhatsApp / Web Link]
-        A2[Screenshot / Photo / Clipboard Image] -->|On-Device Tesseract.js WASM\neng + hin + ben| A1
+    subgraph Ingestion["Ingestion Layer"]
+        A2["Screenshot / Photo / Clipboard Image"] -->|"On-Device Tesseract.js WASM<br/>eng + hin + ben"| A1["Suspicious SMS / WhatsApp / Web Link"]
     end
 
-    subgraph Preprocessing & Normalization
-        A1 --> B1[NFC Normalization & Zero-Width Stripping]
-        B1 --> B2[Indic Script Normalization\nDevanagari & Bengali Numerals ०-৯ to 0-9]
-        B2 --> B3[Digit Comma Removal\n'10,000' to '10000']
-        B3 --> B4[Tokenization & Punctuation Condensation]
+    subgraph Prep["Preprocessing & Normalization"]
+        A1 --> B1["NFC Normalization & Zero-Width Stripping"]
+        B1 --> B2["Indic Script Normalization<br/>Devanagari & Bengali Numerals to 0-9"]
+        B2 --> B3["Digit Comma Removal<br/>10,000 to 10000"]
+        B3 --> B4["Tokenization & Punctuation Condensation"]
     end
 
-    subgraph Protective Masking
-        B4 --> C1[Safe-Phrase Matching Pass\nBank Advice, Delivery OTP & Utility Receipts]
-        C1 --> C2[Masked Token Stream\nMatched Safe Tokens Replaced with '_']
+    subgraph Mask["Protective Masking"]
+        B4 --> C1["Safe-Phrase Matching Pass<br/>Bank Advice, Delivery OTP & Utility Receipts"]
+        C1 --> C2["Masked Token Stream<br/>Matched Safe Tokens Replaced with _"]
     end
 
-    subgraph Heuristic Evaluation Engine
-        C2 --> D1[11 Scam Categories Matcher\nFuzzy Levenshtein + Window Gap = 5]
-        C2 --> D2[Generic Risk Extractors\nLinks, Shorteners, Lookalikes, APKs, Urgency, Phone]
-        D1 --> E1[Category Score Aggregation\nBest Hit + Diminishing Returns]
-        D2 --> E2[Generic Risk Score Aggregation]
-        E1 --> F[Total Risk Score Calculation]
-        E2 --> F
+    subgraph Engine["Heuristic Evaluation Engine (Layer 1: Rules)"]
+        C2 --> D1["13 Scam Categories Matcher<br/>Fuzzy Levenshtein + Window Gap = 5"]
+        A1 --> D3["Structural Pattern Checks<br/>Money Doubling, Pay-Little-Get-More-Back,<br/>Adult Content Bait, Fake Giveaways"]
+        C2 --> D2["Generic Risk Extractors<br/>Links, Shorteners, Lookalikes, APKs, Urgency, Phone"]
+        D1 --> E1["Category Score Aggregation<br/>Best Hit + Diminishing Returns"]
+        D3 --> E1
+        D2 --> E2["Generic Risk Score Aggregation"]
     end
 
-    subgraph Clue & Evidence Extraction
-        F --> G1[4 Warning Sign Analyzers\nUrgency, Credentials, Untrusted Links, APK/Numbers]
-        G1 --> G2[Evidence Quoting Engine\nDirect Message Snippets & Citations]
+    subgraph ML["On-Device Classifier (Layer 2)"]
+        A1 --> M1["Char 3-5 + Word 1-2 Gram Features<br/>Logistic Regression, ~136 KB gzipped"]
+        M1 --> M2["Model Points 0 to 5<br/>p 0.6 to 0.9, halved if a Safe Phrase matched"]
+        C2 -.->|"safe phrase found?"| M2
     end
 
-    subgraph 3-Question Defensive Guidance
-        G2 --> H1[🛑 1. What to Avoid Right Now]
-        G2 --> H2[🔍 2. What to Verify Independently]
-        G2 --> H3[🚨 3. Where to Report / Seek Help\n1930 & cybercrime.gov.in / Chakshu]
+    subgraph Total["Verdict"]
+        F["Total Risk Score<br/>5.0+ Scam, 2.5+ Suspicious, else Low Risk"]
+    end
+    E1 --> F
+    E2 --> F
+    M2 --> F
+
+    subgraph Clues["Clue & Evidence Extraction"]
+        G1["Warning Sign Analyzers<br/>Urgency, Credentials/Payment, Untrusted Links,<br/>APK/Numbers, Scam-Like Wording"] --> G2["Evidence Quoting Engine<br/>Direct Message Snippets & Citations"]
+    end
+    F --> G1
+
+    subgraph Guide["3-Question Defensive Guidance"]
+        G2 --> H1["🛑 1. What to Avoid Right Now"]
+        G2 --> H2["🔍 2. What to Verify Independently"]
+        G2 --> H3["🚨 3. Where to Report / Seek Help<br/>1930, cybercrime.gov.in, Chakshu"]
     end
 
-    subgraph Multilingual Presentation Layer
-        H1 --> I[Trilingual Real-Time UI\nHindi | English | Bengali]
+    subgraph UI["Multilingual Presentation Layer"]
+        H1 --> I["Trilingual Real-Time UI<br/>Hindi · English · Bengali"]
         H2 --> I
         H3 --> I
     end

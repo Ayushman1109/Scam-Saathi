@@ -141,33 +141,36 @@ The scoring engine covers the most pervasive digital scam patterns in India:
 
 ```mermaid
 flowchart TD
-    subgraph Client Input
-        A1[Suspicious Text / SMS / Link]
-        A2[Screenshot / Photo / Clipboard Image] -->|On-Device WebAssembly OCR| A1
+    subgraph Input["Client Input"]
+        A2["Screenshot / Photo / Clipboard Image"] -->|"On-Device WebAssembly OCR"| A1["Suspicious Text / SMS / Link"]
     end
 
-    subgraph Normalization Pipeline
-        A1 --> B1[Unicode NFC Normalization & Obfuscation Removal]
-        B1 --> B2[Devanagari Normalization & Number Standardization]
-        B2 --> B3[Safe-Phrase Masking & Delivery OTP Protection]
+    subgraph Norm["Normalization Pipeline"]
+        A1 --> B1["Unicode NFC Normalization & Obfuscation Removal"]
+        B1 --> B2["Devanagari Normalization & Number Standardization"]
+        B2 --> B3["Safe-Phrase Masking & Delivery OTP Protection"]
     end
 
-    subgraph Heuristic Scoring Engine
-        B3 --> C1[11 Scam Categories Matcher\nFuzzy Levenshtein + Window Gap = 5]
-        B3 --> C2[Generic Signals\nLink Shorteners, Lookalike Domains, APKs, Urgency]
-        C1 --> D[Weighted Multi-Signal Aggregation]
+    subgraph Score["Hybrid Scoring Engine"]
+        B3 --> C1["13 Scam Categories Matcher<br/>Fuzzy Levenshtein + Window Gap = 5"]
+        A1 --> C3["Structural Pattern Checks<br/>Money Doubling, Pay-Little-Get-More-Back, Adult Bait"]
+        B3 --> C2["Generic Signals<br/>Link Shorteners, Lookalike Domains, APKs, Urgency"]
+        A1 --> C4["On-Device Classifier<br/>Char + Word N-Gram Logistic Regression"]
+        C1 --> D["Weighted Multi-Signal Aggregation"]
+        C3 --> D
         C2 --> D
+        C4 --> D
     end
 
-    subgraph Decision & Guidance
-        D --> E{Threshold Evaluator}
-        E -->|Score >= 5.0| F1[🛑 SCAM / Red Alert\nHigh Risk Warning & Direct Steps]
-        E -->|2.5 <= Score < 5.0| F2[⚠️ SUSPICIOUS / Yellow Alert\nVerification Warnings & Precautions]
-        E -->|Score < 2.5| F3[🛡️ LOW RISK / Green Guidance\nDefensive Hygiene Best Practices]
+    subgraph Decide["Decision & Guidance"]
+        D --> E{"Threshold Evaluator"}
+        E -->|"Score >= 5.0"| F1["🛑 SCAM / Red Alert<br/>High Risk Warning & Direct Steps"]
+        E -->|"2.5 <= Score < 5.0"| F2["⚠️ SUSPICIOUS / Yellow Alert<br/>Verification Warnings & Precautions"]
+        E -->|"Score < 2.5"| F3["🛡️ LOW RISK / Green Guidance<br/>Defensive Hygiene Best Practices"]
     end
 
-    subgraph Public Safety Integration
-        F1 --> G[National Cyber Crime Helpline 1930 & Chakshu Portal]
+    subgraph Safety["Public Safety Integration"]
+        F1 --> G["National Cyber Crime Helpline 1930 & Chakshu Portal"]
         F2 --> G
     end
 ```
