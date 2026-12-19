@@ -29,8 +29,8 @@ Grouped 5-fold cross-validation holds out whole templates, so every message is s
 
 | On held-out Indian-context templates (3,320 generated messages) | Scams flagged | Genuine flagged |
 | --- | --- | --- |
-| Rules only | 81.5% | 6.1% |
-| Rules + model | 97.2% | about 10% |
+| Rules only | 82.5% | 5.8% |
+| Rules + model | 97.4% | about 11% |
 
 On Hinglish scam-call lines whose sentences never appear in training (India Cyber Scam Hinglish Dataset, three sentence-disjoint splits), rules + model catch 94.7% of scams with no genuine calls flagged. Before that dataset was added they caught 70.6%: police blackmail and digital-arrest openers were the biggest gap.
 
@@ -44,6 +44,7 @@ Test sets in `tests/` (never used for training or for choosing settings). "Caugh
 | `unseen-testset.json` (68, written before this work) | 44/44 · 0/24 | 44/44 · 1/24 (TRAI advisory, yellow) |
 | `fresh-testset.json` (93, new) | 36/52 · 2/41 | 50/52 · 2/41 (both from the rules) |
 | `adult-bait-testset.json` (22, new) | 14/14 · 0/8 | 14/14 · 0/8 |
+| `advance-fee-testset.json` (22, new) | 13/13 · 0/9 | 13/13 · 0/9 |
 
 Read these numbers with care:
 
@@ -68,13 +69,13 @@ node ml/evaluate.js -v                 # rules vs model vs combined on every tes
 
 `featurize.js` uses the same featurizer the browser uses, so training and inference can't drift apart (verified: Python and browser probabilities agree to 1e-15). Training is deterministic.
 
-## Training data (31,728 messages)
+## Training data (31,971 messages)
 
 The datasets are kept out of git; only the trained weights are published. `ml/data/external/README.md` lists where each file comes from and how to rebuild it.
 
 | Source | Rows used | Notes |
 | --- | --- | --- |
-| `generated.jsonl` (from `ml/data/generate.py`) | 3,590 | English, Hinglish, Hindi, Bengali; 18 scam types (incl. adult-content / "video call service" bait) plus hard genuine cases and look-alikes |
+| `generated.jsonl` (from `ml/data/generate.py`) | 3,837 | English, Hinglish, Hindi, Bengali; 19 scam types (incl. adult-content bait and "pay a little, get a lot back") plus hard genuine cases and look-alikes |
 | `sms_spam_uci.tsv` | 5,574 | Public SMS Spam Collection (Almeida & Hidalgo, UCI); mostly UK, casual English chat |
 | `hinglish_scam_dataset.csv` | 87 | From a Hinglish/English scam dataset (Hugging Face). Of its 3,787 rows, 3,700 were copies of the SMS Spam Collection and were dropped |
 | `internet_scams_archive_en_hi.csv` | 21,574 | "Internet Scams Archive" (Kaggle, fully synthetic, CC-BY-4.0 "proposed"). English and Hindi rows only. All links and phone numbers removed, because every link used a placeholder domain and genuine rows never had one (it would have taught "any link = scam"). Weighted at half the share of the other sources |

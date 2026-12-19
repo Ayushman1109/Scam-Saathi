@@ -140,6 +140,13 @@ Messages selling nude photos, "video call services" or "call girls" for an advan
 * adult term + contact wording (`DM`, `WhatsApp`, a link) → medium (3.0)
 * adult term alone → no points
 
+### 3.8 Pay-a-Little-Get-a-Lot-Back (Advance Fee)
+"Give me 1000rs and I will give you 100000 back", "500 de de, kal 5000 lauta dunga", "১০০০ টাকা পাঠাও, ১০০০০ টাকা ফেরত দেব". `paybackMultiplier()` in [engine.js](js/engine.js) reads every amount in the message (`1000rs`, `₹2,000`, `1k`, `2 lakh`, Devanagari/Bengali digits) and fires a strong `ponzi_investment` hit when:
+* an amount sits next to a pay-out verb (give, send, pay, bhejo, de de, lagao, भेजो, পাঠাও, দিন), and
+* a later amount at least **2.5×** larger sits next to a get-back word (back, return, receive, milenge, wapas, lauta, वापस, পাবেন, ফেরত).
+
+Times, percentages and phone numbers are not treated as amounts. Messages about long horizons (years, SIP, mutual funds) are skipped, and same-amount repayments between friends ("give me 500, I'll give it back tomorrow") never qualify.
+
 ---
 
 ## 4. Scoring Heuristics & Mathematical Formulation

@@ -262,6 +262,46 @@
     return list.some(function (p) { return findPhrase(tokens, phraseTokens(p), true, MAX_GAP); });
   }
 
+  // ---- pay-a-little-get-a-lot-back detector (used by analyze, layer a.2b) ----
+  var AMOUNT_RE = /(?:rs\.?|inr|₹|रु\.?)?\s*(\d+(?:\.\d+)?)\s*(k|lakhs?|lacs?|l|crores?|cr|हज़ार|हजार|लाख|करोड़|करोड|হাজার|লাখ|কোটি)?(?:\s*(?:rs\.?|rupees?|rupaye?|rupay|inr|\/-|रुपये|रुपए|रु\.?|টাকা))?(?![\d\p{L}])/giu;
+  var UNIT_MULT = { k: 1e3, "हज़ार": 1e3, "हजार": 1e3, "হাজার": 1e3, l: 1e5, lakh: 1e5, lakhs: 1e5, lac: 1e5, lacs: 1e5, "लाख": 1e5, "লাখ": 1e5,
+                    cr: 1e7, crore: 1e7, crores: 1e7, "करोड़": 1e7, "करोड": 1e7, "কোটি": 1e7 };
+  var NOT_MONEY_AFTER = /^\s*(?:%|percent|per\s*cent|hours?|hrs?|mins?|minutes?|days?|weeks?|months?|years?|yrs?|saal|sal|din|ghante?|baje|am|pm|gb|mb|th|st|nd|rd|घंटे|घंटा|दिन|मिनट|साल|वर्ष|बजे|ঘণ্টা|ঘন্টা|দিন|মিনিট|বছর|টায়)(?![a-z])/i;
+  var PAY_OUT = /(?:\b(?:give|send|pay|transfer|deposit|invest|put|lagao|laga\s+do|bhejo|bhej\s+do|bhejiye|de\s+de|de\s+do|dedo|jama\s+karo|do)\b|भेजो|भेजें|भेज\s+दो|दो|दे\s+दो|लगाओ|लगाएं|जमा\s+करो|पाठाও|পাঠাও|পাঠান|দাও|দিন|দে(?![\p{L}]))/iu;
+  var GET_BACK = /(?:\b(?:back|return|returns|returned|receive|recieve|get|gets|getting|give\s+you|send\s+you|pay\s+you|transfer\s+you|milega|milenge|milegi|milta|pao|paao|paoge|wapas|vapas|lauta|lautaunga|lauta\s+dunga|lautayenge)\b|मिलेंगे|मिलेगा|मिलेगी|पाओ|पाएं|पाइए|वापस|लौटा|लौटाऊंगा|दूंगा|दूँगा|ফেরত|পাবে|পাবেন|পাবি|দেব(?![\p{L}]))/iu;
+  var LONG_HORIZON = /(?:\b(?:years?|yrs?|saal|sal|sip|mutual\s+funds?|market\s+risks?|maturity|retirement)\b|साल|वर्ष|বছর)/iu;
+
+  function paybackMultiplier(raw) {
+    var t = String(raw || "")
+      .replace(/[\u0966-\u096F]/g, function (d) { return String(d.charCodeAt(0) - 0x0966); })
+      .replace(/[\u09E6-\u09EF]/g, function (d) { return String(d.charCodeAt(0) - 0x09E6); })
+      .replace(/(\d),(?=\d)/g, "$1");
+    if (LONG_HORIZON.test(t)) return null;
+    var amts = [], m;
+    AMOUNT_RE.lastIndex = 0;
+    while ((m = AMOUNT_RE.exec(t)) !== null) {
+      var numStart = m.index + m[0].indexOf(m[1]);
+      var after = t.slice(m.index + m[0].length);
+      if (!m[2] && NOT_MONEY_AFTER.test(after)) continue;
+      if (/^[6-9]\d{9}$/.test(m[1])) continue;                       // phone number
+      var v = parseFloat(m[1]) * (m[2] ? (UNIT_MULT[m[2].toLowerCase()] || 1) : 1);
+      if (v < 10) continue;
+      amts.push({ v: v, start: numStart, end: m.index + m[0].length, text: m[0].trim() });
+    }
+    for (var i = 0; i < amts.length; i++) {
+      var a = amts[i];
+      var aWin = t.slice(Math.max(0, a.start - 30), Math.min(t.length, a.end + 20));
+      if (!PAY_OUT.test(aWin)) continue;
+      for (var j = i + 1; j < amts.length; j++) {
+        var b = amts[j];
+        if (b.v < 2.5 * a.v) continue;
+        var bWin = t.slice(Math.max(a.end, b.start - 35), Math.min(t.length, b.end + 25));
+        if (GET_BACK.test(bWin)) return a.text + " ... " + b.text;
+      }
+    }
+    return null;
+  }
+
   function analyze(text, opts) {
     var raw = String(text == null ? "" : text);
     if (!raw.trim()) {
@@ -345,6 +385,13 @@
         }
       }
     }
+
+    // (a.2b) Pay-a-little-get-a-lot-back: "give me 1000 and I will give you 100000 back",
+    // "500 de de, kal 5000 lauta dunga", "১০০০ টাকা পাঠাও, ১০০০০ টাকা ফেরত দেব".
+    // Fires when an amount you are asked to pay is followed by an amount promised back that is
+    // at least 2.5 times larger. Long horizons ("in 15 years", SIP adverts) and same-amount
+    // repayments between friends do not fire.
+    if (!structuralHit) structuralHit = paybackMultiplier(raw);
 
     if (structuralHit) {
       if (!cats.ponzi_investment) {
@@ -548,7 +595,7 @@
     return result;
   }
 
-  var api = { analyze: analyze, normalize: normalize, tokenize: tokenize };
+  var api = { analyze: analyze, normalize: normalize, tokenize: tokenize, paybackMultiplier: paybackMultiplier };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ScamSaathi = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

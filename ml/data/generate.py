@@ -405,6 +405,19 @@ SCAM = {
         "bn": {"pre": ["নগ্ন ভিডিও কল সার্ভিস আছে।", "কলগার্ল সার্ভিস {city}-তে।", "সেক্সি মেয়েদের সাথে ভিডিও কলে কথা বলুন।"],
                "ask": ["আগে {small} পাঠান।", "অগ্রিম {fee} পাঠান।", "হোয়াটসঅ্যাপ করুন {phone}।"]},
     },
+    "advance_fee": {
+        "en": {"pre": ["I am a prince from Nigeria and I need your help to move my fortune.", "I am a businessman from Dubai with money stuck in customs.",
+                       "Dear friend, I am the widow of a general and I need a trustworthy person.", "Special offer for selected people only.",
+                       "Trust me, this is a one time chance.", "I am a bank manager and can release unclaimed funds to you."],
+               "ask": ["Give me {small} and I will give you {big} back.", "Send {fee} for the charges and you will receive {big} as your share.",
+                       "Transfer {small} today, get {big} back tomorrow.", "Pay {fee} clearance fee and I will send you {big}."]},
+        "hl": {"pre": ["Bhai ek mauka hai, kisi ko mat batana.", "Main Dubai ka businessman hoon, mera paisa customs mein atka hai.", "Sirf aaj ke liye offer."],
+               "ask": ["{small} bhejo aur {big} wapas pao.", "{small} de do, kal {big} lauta dunga.", "{small} lagao, shaam tak {big} milenge."]},
+        "hi": {"pre": ["मैं विदेश का व्यापारी हूं, मेरा पैसा कस्टम में फंसा है।", "सिर्फ आज के लिए खास मौका।"],
+               "ask": ["मुझे {small} भेजो, मैं तुम्हें {big} वापस दूंगा।", "{small} लगाओ और {big} पाओ।"]},
+        "bn": {"pre": ["আমি বিদেশের ব্যবসায়ী, আমার টাকা কাস্টমসে আটকে আছে।", "শুধু আজকের জন্য বিশেষ সুযোগ।"],
+               "ask": ["আমাকে {small} পাঠাও, আমি তোমাকে {big} ফেরত দেব।", "{small} দিন, সন্ধ্যার মধ্যে {big} পাবেন।"]},
+    },
 }
 
 PRESSURE = {
@@ -537,6 +550,15 @@ GENUINE = {
                "Photographer ne pre-wedding shoot ka {amt} bataya hai."],
         "hi": ["रात को वीडियो कॉल करना, दादी बात करेंगी।", "पुरानी साइकिल बेचनी है, {amt}।", "फोटोग्राफर ने शादी की फोटो का {amt} बताया है।"],
         "bn": ["রাতে ভিডিও কল করিস, মা কথা বলবে।", "পুরনো সাইকেল বিক্রি আছে, {amt}।", "বিয়ের ছবিগুলো পাঠিয়ে দিস।"],
+    },
+    "repay_lookalike": {
+        "en": ["Can you lend me {small}? I'll return it on Monday.", "Pay {small} advance now and the balance at delivery.",
+               "Shop for {amt} and get {small} cashback on your next order.",
+               "Invest {amt} every month in a SIP; your corpus could grow over 15 years. Mutual funds are subject to market risk.",
+               "I paid {amt} for dinner, send me your half when you can.", "Thanks for the {small} yesterday, sending it back now."],
+        "hl": ["Mujhe {small} de de abhi, kal wapas kar dunga.", "Advance {small} de do, baaki kaam hone ke baad.", "Kal ke {small} wapas bhej diye maine."],
+        "hi": ["{small} उधार दे दो, कल लौटा दूंगा।", "एडवांस {small} दे दो, बाकी काम के बाद।"],
+        "bn": ["আমাকে {small} ধার দে, কাল ফেরত দেব।", "অগ্রিম {small} দিন, বাকিটা কাজের পরে।"],
     },
     "work_school": {
         "en": ["Dear parent, school will remain closed on Monday. Classes resume on Tuesday.", "Please submit your assignment by Friday.",
