@@ -1,0 +1,21 @@
+[
+  {"id": "k01", "lang": "english", "expected": "scam", "text": "click here to get a gift"},
+  {"id": "k02", "lang": "english", "expected": "scam", "text": "Tap here to claim your reward"},
+  {"id": "k03", "lang": "english", "expected": "scam", "text": "Click the link to receive your gift card"},
+  {"id": "k04", "lang": "english", "expected": "scam", "text": "Open this link and collect your Diwali gift"},
+  {"id": "k05", "lang": "english", "expected": "scam", "text": "Get a surprise gift today, just click here"},
+  {"id": "k06", "lang": "english", "expected": "scam", "text": "Press the button below to win a prize"},
+  {"id": "k07", "lang": "hinglish", "expected": "scam", "text": "Click karo aur apna gift pao"},
+  {"id": "k08", "lang": "hinglish", "expected": "scam", "text": "Is link pe tap karke inaam claim karo"},
+  {"id": "k09", "lang": "hindi", "expected": "scam", "text": "यहां क्लिक करें और अपना इनाम पाएं"},
+  {"id": "k10", "lang": "bengali", "expected": "scam", "text": "এখানে ক্লিক করে আপনার উপহার নিন"},
+  {"id": "n01", "lang": "english", "expected": "low_risk", "text": "Did you get a gift for Riya's birthday?"},
+  {"id": "n02", "lang": "english", "expected": "low_risk", "text": "Click here to see the photos from the trip"},
+  {"id": "n03", "lang": "english", "expected": "low_risk", "text": "I got a gift for you, come home early"},
+  {"id": "n04", "lang": "english", "expected": "low_risk", "text": "Click the link in your email to download your train ticket"},
+  {"id": "n05", "lang": "english", "expected": "low_risk", "text": "Your gift card balance is Rs 500. Check it in the Amazon app."},
+  {"id": "n06", "lang": "english", "expected": "low_risk", "text": "Open the gift only after the cake, it's a surprise!"},
+  {"id": "n07", "lang": "hinglish", "expected": "low_risk", "text": "Papa ke liye gift le liya, tum ek baar dekh lo"},
+  {"id": "n08", "lang": "hindi", "expected": "low_risk", "text": "जन्मदिन का उपहार लेते आना, शाम को पार्टी है"},
+  {"id": "n09", "lang": "bengali", "expected": "low_risk", "text": "মায়ের জন্য পুজোর উপহার কিনেছি, দেখে নিস"}
+]

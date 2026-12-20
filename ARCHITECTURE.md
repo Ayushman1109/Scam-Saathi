@@ -159,6 +159,14 @@ Messages selling nude photos, "video call services" or "call girls" for an advan
 
 Times, percentages and phone numbers are not treated as amounts. Messages about long horizons (years, SIP, mutual funds) are skipped, and same-amount repayments between friends ("give me 500, I'll give it back tomorrow") never qualify.
 
+### 3.9 Click-to-Claim Gift Bait
+"Click here to get a gift", "tap karke inaam claim karo", "এখানে ক্লিক করে উপহার নিন". `giftBait()` in [engine.js](js/engine.js) gives a strong `lottery` hit when one sentence (or two short neighbouring ones) contains all three of:
+* a click/tap instruction (click, tap, press, open, क्लिक, ক্লিক),
+* a claim verb (get, claim, receive, win, pao, पाएं, নিন), and
+* a reward word (gift, prize, reward, cashback, voucher, inaam, उपहार, পুরস্কার).
+
+Any two alone are not enough, so "did you get a gift for her birthday?" and "click here to see the photos" stay safe.
+
 ---
 
 ## 4. Scoring Heuristics & Mathematical Formulation

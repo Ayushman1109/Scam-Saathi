@@ -302,6 +302,26 @@
     return null;
   }
 
+  // ---- click-to-claim gift bait (used by analyze, layer a.5) ----
+  var GB_CTA = /(?:\b(?:click|clik|tap|press|open|visit)\b|क्लिक|टैप|ক্লিক|ট্যাপ)/iu;
+  var GB_CLAIM = /(?:\b(?:get|claim|receive|collect|redeem|win|grab|unlock|pao|paao|paiye|lo|le\s+lo|jeeto|milega)\b|पाएं|पाओ|पाइए|लें|ले\s+लो|जीतें|जीतो|मिलेगा|নিন|পান|পাবেন|জিতুন|সংগ্রহ)/iu;
+  var GB_REWARD = /(?:\b(?:gifts?|prizes?|rewards?|cashback|vouchers?|coupons?|bonus|iphone|jackpot|inaam|inam|uphaar)\b|उपहार|गिफ्ट|इनाम|ईनाम|कैशबैक|रिवॉर्ड|উপহার|গিফট|পুরস্কার|ক্যাশব্যাক)/iu;
+
+  function giftBait(raw) {
+    var sentences = String(raw || "").split(/[.!?।\n]+/);
+    for (var i = 0; i < sentences.length; i++) {
+      var x = sentences[i];
+      // also look across a short neighbouring sentence: "Get a surprise gift today, just click here"
+      var y = x + " " + (sentences[i + 1] || "");
+      var hit = [x, y].find(function (t) { return GB_CTA.test(t) && GB_CLAIM.test(t) && GB_REWARD.test(t); });
+      if (hit) {
+        var c = hit.match(GB_CTA)[0], r = hit.match(GB_REWARD)[0];
+        return c + " ... " + r;
+      }
+    }
+    return null;
+  }
+
   function analyze(text, opts) {
     var raw = String(text == null ? "" : text);
     if (!raw.trim()) {
@@ -442,6 +462,18 @@
         if (!cats.adult_bait) cats.adult_bait = { score: 0, hits: [] };
         cats.adult_bait.hits.push({ phrase: aSnippet, level: level, points: W[level] });
         cats.adult_bait.score = Math.max(cats.adult_bait.score, W[level]);
+      }
+    }
+
+    // (a.5) Click-to-claim gift bait: "click here to get a gift", "tap karke inaam claim karo",
+    // "এখানে ক্লিক করে উপহার নিন". Needs all three in one sentence: a click/tap instruction, a claim
+    // verb and a reward word, so "did you get a gift?" or "click here to see the photos" stay safe.
+    var giftHit = giftBait(raw);
+    if (giftHit) {
+      if (!cats.lottery) cats.lottery = { score: 0, hits: [] };
+      if (cats.lottery.score < W.strong) {
+        cats.lottery.hits.push({ phrase: giftHit, level: "strong", points: W.strong });
+        cats.lottery.score = W.strong;
       }
     }
 
@@ -595,7 +627,7 @@
     return result;
   }
 
-  var api = { analyze: analyze, normalize: normalize, tokenize: tokenize, paybackMultiplier: paybackMultiplier };
+  var api = { analyze: analyze, normalize: normalize, tokenize: tokenize, paybackMultiplier: paybackMultiplier, giftBait: giftBait };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ScamSaathi = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

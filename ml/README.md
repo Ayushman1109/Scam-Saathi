@@ -45,6 +45,7 @@ Test sets in `tests/` (never used for training or for choosing settings). "Caugh
 | `fresh-testset.json` (93, new) | 36/52 · 2/41 | 50/52 · 2/41 (both from the rules) |
 | `adult-bait-testset.json` (22, new) | 14/14 · 0/8 | 14/14 · 0/8 |
 | `advance-fee-testset.json` (22, new) | 13/13 · 0/9 | 13/13 · 0/9 |
+| `gift-bait-testset.json` (19, new) | 10/10 · 0/9 | 10/10 · 0/9 |
 
 Read these numbers with care:
 
